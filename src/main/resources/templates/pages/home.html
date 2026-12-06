@@ -1,0 +1,198 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::main})}">
+<head><title th:text="#{home.title}"></title></head>
+<body><main id="main">
+  <section id="home" class="hero" data-reveal>
+    <div class="shell hero-grid">
+      <div>
+        <p class="eyebrow" th:text="#{home.eyebrow}"></p>
+        <h1 th:text="#{home.h1}"></h1>
+        <p class="lead" th:text="#{home.intro}"></p>
+        <div class="actions">
+          <a class="button" href="#education" th:text="#{home.action.education}"></a>
+          <a class="button secondary" href="#contact" th:text="#{home.action.contact}"></a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <img th:src="@{/img/photo.jpeg}" th:alt="#{home.portrait.alt}" fetchpriority="high">
+        </div>
+        <span class="orbit orbit-a" th:text="#{home.orbit.number}"></span>
+        <span class="orbit orbit-b"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="shell story-section" data-reveal>
+    <div class="section-heading">
+      <p class="eyebrow" th:text="#{education.eyebrow}"></p>
+      <h2 th:text="#{home.about.title}"></h2>
+      <p th:text="#{home.about.text}"></p>
+    </div>
+    <div class="about-mark" aria-hidden="true">
+      <svg viewBox="0 0 640 120" focusable="false">
+        <path d="M4 60h100l24-34 34 68 36-68 30 34h80l25-24 34 48 28-48 24 24h217"></path>
+        <circle cx="4" cy="60" r="4"></circle><circle cx="636" cy="60" r="4"></circle>
+      </svg>
+    </div>
+  </section>
+
+  <section id="education" class="shell split-section" data-reveal>
+    <div>
+      <p class="eyebrow" th:text="#{education.eyebrow}"></p>
+      <h2 th:text="#{education.title}"></h2>
+    </div>
+    <div class="fact-list">
+      <article>
+        <span class="fact-number" th:text="#{education.number.kbtu}"></span>
+        <div><h3 th:text="#{education.kbtu.title}"></h3><p th:text="#{education.kbtu.text}"></p></div>
+      </article>
+      <article>
+        <span class="fact-number" th:text="#{education.number.school}"></span>
+        <div><h3 th:text="#{education.school.title}"></h3><p th:text="#{education.school.text}"></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="subjects" class="subjects-section" data-reveal>
+    <div class="shell">
+      <div class="section-heading">
+        <p class="eyebrow" th:text="#{subjects.eyebrow}"></p>
+        <h2 th:text="#{subjects.title}"></h2>
+      </div>
+      <div class="subject-cards">
+        <article><span class="subject-index" th:text="#{education.number.kbtu}"></span><h3 th:text="#{subjects.software.title}"></h3><p th:text="#{subjects.software.text}"></p></article>
+        <article><span class="subject-index" th:text="#{education.number.school}"></span><h3 th:text="#{subjects.systems.title}"></h3><p th:text="#{subjects.systems.text}"></p></article>
+        <article><span class="subject-index" th:text="#{subjects.number.practice}"></span><h3 th:text="#{subjects.practice.title}"></h3><p th:text="#{subjects.practice.text}"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="work-section" data-reveal>
+    <div class="shell work-grid">
+      <div>
+        <p class="eyebrow" th:text="#{projects.eyebrow}"></p>
+        <h2 th:text="#{home.work.title}"></h2>
+        <p th:text="#{projects.github.text}"></p>
+        <a class="button secondary" href="https://github.com/yekaterina568" target="_blank" rel="noopener noreferrer" th:text="#{projects.github.action}"></a>
+      </div>
+      <div class="work-stamp" aria-hidden="true"><span th:text="#{home.stamp.initials}"></span><small th:text="#{home.stamp.caption}"></small></div>
+    </div>
+  </section>
+
+  <section id="interests" class="shell interests-section" data-reveal>
+    <div class="section-heading">
+      <p class="eyebrow" th:text="#{interests.eyebrow}"></p>
+      <h2 th:text="#{home.interests.title}"></h2>
+    </div>
+    <div class="interest-cards">
+      <article>
+        <span class="interest-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v14H4zM8 9l2 3-2 3m5 0h3"></path></svg>
+        </span>
+        <h3 th:text="#{interests.programming.title}"></h3><p th:text="#{interests.programming.text}"></p>
+      </article>
+      <article>
+        <span class="interest-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M8 4v5m8-5v5M5 9h14v11H5zM8 13h3v3H8zm6 0h2m-2 3h2"></path></svg>
+        </span>
+        <h3 th:text="#{interests.hardware.title}"></h3><p th:text="#{interests.hardware.text}"></p>
+      </article>
+      <article>
+        <span class="interest-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+        </span>
+        <h3 th:text="#{interests.music.title}"></h3><p th:text="#{interests.music.text}"></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="chess" class="shell chess-section" aria-labelledby="chess-title" data-reveal>
+    <div class="chess-copy">
+      <p class="eyebrow" th:text="#{interests.chess.eyebrow}"></p>
+      <h2 id="chess-title" th:text="#{interests.chess.title}"></h2>
+      <p th:text="#{interests.chess.text}"></p>
+      <p class="chess-status" role="status" aria-live="polite" th:text="#{chess.status.white}"></p>
+      <div class="chess-controls">
+        <button class="button chess-reset" type="button" th:text="#{chess.newGame}"></button>
+        <button class="button chess-undo" type="button" th:text="#{chess.undo}"></button>
+      </div>
+      <label class="promotion-control" for="chess-promotion" th:text="#{chess.promotion.label}"></label>
+      <select id="chess-promotion" class="chess-promotion">
+        <option value="q" th:text="#{chess.promotion.queen}"></option>
+        <option value="r" th:text="#{chess.promotion.rook}"></option>
+        <option value="b" th:text="#{chess.promotion.bishop}"></option>
+        <option value="n" th:text="#{chess.promotion.knight}"></option>
+      </select>
+    </div>
+    <div class="chess-game"
+         th:attr="data-label=#{chess.label},data-board-label=#{chess.board.label},data-status-white=#{chess.status.white},data-status-black=#{chess.status.black},data-status-check-white=#{chess.status.check.white},data-status-check-black=#{chess.status.check.black},data-status-checkmate-white=#{chess.status.checkmate.white},data-status-checkmate-black=#{chess.status.checkmate.black},data-status-stalemate=#{chess.status.stalemate},data-status-draw=#{chess.status.draw},data-status-selected=#{chess.status.selected},data-status-invalid=#{chess.status.invalid},data-move-list=#{chess.moveList.label},data-move-list-empty=#{chess.moveList.empty},data-captured-white=#{chess.captured.white},data-captured-black=#{chess.captured.black},data-piece-white-king=#{chess.piece.white.king},data-piece-white-queen=#{chess.piece.white.queen},data-piece-white-rook=#{chess.piece.white.rook},data-piece-white-bishop=#{chess.piece.white.bishop},data-piece-white-knight=#{chess.piece.white.knight},data-piece-white-pawn=#{chess.piece.white.pawn},data-piece-black-king=#{chess.piece.black.king},data-piece-black-queen=#{chess.piece.black.queen},data-piece-black-rook=#{chess.piece.black.rook},data-piece-black-bishop=#{chess.piece.black.bishop},data-piece-black-knight=#{chess.piece.black.knight},data-piece-black-pawn=#{chess.piece.black.pawn},data-piece-empty=#{chess.piece.empty}">
+      <div class="chess-board" role="grid" tabindex="-1" th:attr="aria-label=#{chess.board.label}"></div>
+      <div class="chess-details">
+        <section class="move-panel" th:attr="aria-label=#{chess.moveList.label}">
+          <h3 th:text="#{chess.moveList.label}"></h3>
+          <ol class="chess-moves" aria-live="polite"></ol>
+        </section>
+        <section class="captured-panel" th:attr="aria-label=#{chess.captured.label}">
+          <h3 th:text="#{chess.captured.label}"></h3>
+          <p><span th:text="#{chess.captured.white}"></span> <span class="captured-white"></span></p>
+          <p><span th:text="#{chess.captured.black}"></span> <span class="captured-black"></span></p>
+        </section>
+      </div>
+      <p class="chess-note" th:text="#{chess.note}"></p>
+      <noscript><p class="chess-note" th:text="#{chess.noscript}"></p></noscript>
+    </div>
+  </section>
+
+  <section id="music" class="music-section" data-reveal>
+    <div class="shell">
+      <div class="music-layout">
+        <div class="music-intro">
+          <p class="eyebrow" th:text="#{music.eyebrow}"></p>
+          <h2 th:text="#{music.title}"></h2>
+          <p th:text="#{music.text}"></p>
+        </div>
+        <div class="music-player"
+             th:attr="data-artists=#{music.artists},data-status-idle=#{music.status.idle},data-status-loading=#{music.status.loading},data-status-playing=#{music.status.playing},data-status-manual=#{music.status.manual},data-status-error=#{music.status.error},data-status-empty=#{music.status.empty},data-search-url=#{music.searchUrl}">
+          <div class="band-list">
+            <article><h3 th:text="#{music.band.arctic}"></h3></article>
+            <article><h3 th:text="#{music.band.duck}"></h3></article>
+            <article><h3 th:text="#{music.band.franz}"></h3></article>
+          </div>
+          <div class="music-actions">
+            <button class="button music-button" type="button" th:text="#{music.play}"></button>
+            <button class="button music-next" type="button" th:text="#{music.next}" disabled></button>
+          </div>
+          <p class="music-track" role="status" aria-live="polite" th:text="#{music.status.idle}"></p>
+          <p class="music-track-info" hidden>
+            <span class="music-track-title"></span>
+            <span aria-hidden="true"> — </span>
+            <span class="music-track-artist"></span>
+          </p>
+          <audio class="music-audio" controls preload="none" th:attr="aria-label=#{music.audio.label}"></audio>
+          <a class="music-fallback" hidden target="_blank" rel="noopener noreferrer" th:text="#{music.open}"></a>
+          <p class="music-footnote" th:text="#{music.note}"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" class="shell plans-section" data-reveal>
+    <div class="plans-marker" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg>
+    </div>
+    <div><p class="eyebrow" th:text="#{plans.eyebrow}"></p><h2 th:text="#{plans.career.title}"></h2><p th:text="#{plans.career.text}"></p></div>
+  </section>
+
+  <section id="contact" class="contact-section" data-reveal>
+    <div class="shell contact-content">
+      <div><p class="eyebrow" th:text="#{contact.eyebrow}"></p><h2 th:text="#{contact.h1}"></h2><p class="contact-privacy" th:text="#{contact.privacy}"></p></div>
+      <div class="contact-links">
+        <a href="mailto:y_idrissova@kbtu.kz" th:text="#{contact.email.address}"></a>
+        <a href="https://linkedin.com/in/yekaterina-idrissova-72978a401" target="_blank" rel="noopener noreferrer" th:text="#{contact.linkedin.short}"></a>
+        <a href="https://github.com/yekaterina568" target="_blank" rel="noopener noreferrer" th:text="#{contact.github.short}"></a>
+      </div>
+    </div>
+  </section>
+</main></body>
+</html>

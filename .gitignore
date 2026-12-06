@@ -1,0 +1,7 @@
+target/
+.env
+*.log
+.idea/
+src/main/resources/static/img/*
+src/main/resources/static/img/photo.jpeg
+!src/main/resources/static/img/favicon.svg

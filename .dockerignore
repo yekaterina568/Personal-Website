@@ -1,0 +1,13 @@
+.git
+.idea/
+.vscode/
+.gitignore
+target/
+**/target/
+out/
+node_modules/
+*.iml
+**/*.log
+.DS_Store
+.env
+.env.*

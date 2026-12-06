@@ -1,0 +1,35 @@
+<header th:fragment="header" xmlns:th="http://www.thymeleaf.org">
+  <div class="shell header-inner">
+    <a class="brand" th:href="${assetPrefix + lang + '/index.html#home'}" th:text="#{brand.name}"></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav" th:text="#{nav.menu}"></button>
+    <nav id="primary-nav" class="primary-nav" th:attr="aria-label=#{nav.primary.label}">
+      <a th:href="${page == 'index' ? '#home' : assetPrefix + lang + '/index.html#home'}" th:text="#{nav.home}"></a>
+      <a th:href="${page == 'index' ? '#education' : assetPrefix + lang + '/index.html#education'}" th:text="#{nav.education}"></a>
+      <a th:href="${page == 'index' ? '#subjects' : assetPrefix + lang + '/index.html#subjects'}" th:text="#{nav.subjects}"></a>
+      <a th:href="${page == 'index' ? '#projects' : assetPrefix + lang + '/index.html#projects'}" th:text="#{nav.projects}"></a>
+      <a th:href="${page == 'index' ? '#interests' : assetPrefix + lang + '/index.html#interests'}" th:text="#{nav.interests}"></a>
+      <a th:href="${page == 'index' ? '#chess' : assetPrefix + lang + '/index.html#chess'}" th:text="#{nav.chess}"></a>
+      <a th:href="${page == 'index' ? '#music' : assetPrefix + lang + '/index.html#music'}" th:text="#{nav.music}"></a>
+      <a th:href="${page == 'index' ? '#plans' : assetPrefix + lang + '/index.html#plans'}" th:text="#{nav.plans}"></a>
+      <a th:href="${page == 'index' ? '#contact' : assetPrefix + lang + '/index.html#contact'}" th:text="#{nav.contact}"></a>
+    </nav>
+    <nav class="language-switcher" th:attr="aria-label=#{nav.languages.label}">
+      <a th:if="${lang != 'ru'}" th:href="${assetPrefix + 'ru/index.html'}" lang="ru" hreflang="ru" th:text="#{nav.lang.ru}"></a>
+      <span th:if="${lang == 'ru'}" aria-current="page" th:text="#{nav.lang.ru}"></span>
+      <a th:if="${lang != 'en'}" th:href="${assetPrefix + 'en/index.html'}" lang="en" hreflang="en" th:text="#{nav.lang.en}"></a>
+      <span th:if="${lang == 'en'}" aria-current="page" th:text="#{nav.lang.en}"></span>
+      <a th:if="${lang != 'tt'}" th:href="${assetPrefix + 'tt/index.html'}" lang="tt" hreflang="tt" th:text="#{nav.lang.tt}"></a>
+      <span th:if="${lang == 'tt'}" aria-current="page" th:text="#{nav.lang.tt}"></span>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false"
+            th:attr="aria-label=#{theme.toggle},data-light-label=#{theme.light},data-dark-label=#{theme.dark}">
+      <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+      </svg>
+      <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"></path>
+      </svg>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html th:lang="${lang}" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" th:content="#{meta.description}">
+  <meta name="color-scheme" content="light dark">
+  <title th:replace="${title}"></title>
+  <link rel="icon" type="image/svg+xml" th:href="${assetPrefix + 'img/favicon.svg'}">
+  <link rel="alternate" hreflang="ru" th:href="${assetPrefix + 'ru/' + page + '.html'}">
+  <link rel="alternate" hreflang="en" th:href="${assetPrefix + 'en/' + page + '.html'}">
+  <link rel="alternate" hreflang="tt" th:href="${assetPrefix + 'tt/' + page + '.html'}">
+  <link rel="alternate" hreflang="x-default" th:href="${assetPrefix + 'ru/' + page + '.html'}">
+  <link rel="stylesheet" th:href="${assetPrefix + 'css/main.css'}">
+</head>
+<body>
+  <a class="skip-link" href="#main" th:text="#{accessibility.skip}"></a>
+  <header th:replace="~{fragments/header :: header}"></header>
+  <main id="main" th:replace="${content}"></main>
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+  <button class="back-to-top" type="button" hidden th:attr="aria-label=#{accessibility.backToTop}">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="m5 14 7-7 7 7M12 7v13"></path>
+    </svg>
+  </button>
+  <script type="module" th:src="${assetPrefix + 'js/main.js'}"></script>
+</body>
+</html>
+

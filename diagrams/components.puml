@@ -1,0 +1,27 @@
+@startuml
+skinparam componentStyle rectangle
+
+actor Visitor
+component "Web Browser" as Browser {
+  component "Localized HTML\n(Thymeleaf output)" as Html
+  component "Vanilla JavaScript" as Js
+  component "CSS and SVG assets" as Assets
+  component "chess.js" as ChessRules
+}
+
+component "Spring Boot Application" as App {
+  component "PageController" as PageController
+  component "AllPagesController" as AllPagesController
+  component "Thymeleaf Templates\nand Message Bundles" as Views
+  component "SiteExporter" as Exporter
+}
+
+Visitor --> Browser
+Browser --> PageController : HTTP page request
+PageController --> Views : render localized page
+AllPagesController --> PageController : enumerate routes
+Exporter --> PageController : export localized pages
+Html --> Js
+Html --> Assets
+Js --> ChessRules : legal chess moves
+@enduml

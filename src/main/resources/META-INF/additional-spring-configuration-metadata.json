@@ -1,0 +1,16 @@
+{
+  "properties": [
+    {
+      "name": "site.export.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enables generation of the localized static site at application startup.",
+      "defaultValue": false
+    },
+    {
+      "name": "site.export.dir",
+      "type": "java.lang.String",
+      "description": "Output directory for the generated static site.",
+      "defaultValue": "target/site"
+    }
+  ]
+}

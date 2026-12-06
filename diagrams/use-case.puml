@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+actor Visitor
+
+rectangle "Personal Website" {
+  usecase "Browse portfolio sections" as Browse
+  usecase "Switch language" as Language
+  usecase "Play local chess" as Chess
+  usecase "Play random music preview" as Music
+  usecase "Change theme" as Theme
+}
+
+Visitor --> Browse
+Visitor --> Language
+Visitor --> Chess
+Visitor --> Music
+Visitor --> Theme
+@enduml
